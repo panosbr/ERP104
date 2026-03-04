@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% set title = "Audit Log - BIROS ERP" %}
+{% set page_title = "Audit Log" %}
+{% set breadcrumb = "Μενού / Security / Audit Log" %}
+
+{% block content %}
+  <div class="note">
+    Χρόνος σε <b>UTC</b>. Υποστηρίζονται φίλτρα, σελιδοποίηση και export σε CSV.
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <h3 style="margin-bottom:10px;">Φίλτρα</h3>
+    <form method="get" action="/security/audit" class="form" style="max-width:none;">
+      <div class="row">
+        <div class="field">
+          <label>Χρήστης</label>
+          <select name="username">
+            <option value="">(Όλοι)</option>
+            {% for u in users %}
+              <option value="{{ u }}" {% if filters.username==u %}selected{% endif %}>{{ u }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label>Ενέργεια</label>
+          <select name="action">
+            <option value="">(Όλες)</option>
+            {% for a in actions %}
+              <option value="{{ a }}" {% if filters.action==a %}selected{% endif %}>{{ a }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Κατάσταση</label>
+          <select name="success">
+            <option value="" {% if filters.success=='' %}selected{% endif %}>(Όλες)</option>
+            <option value="1" {% if filters.success=='1' %}selected{% endif %}>OK</option>
+            <option value="0" {% if filters.success=='0' %}selected{% endif %}>FAILED</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Αναζήτηση (στόχος/λεπτομέρειες)</label>
+          <input name="q" value="{{ filters.q }}" placeholder="π.χ. users, login, /customers" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Από (ημ/νία)</label>
+          <input type="date" name="date_from" value="{{ filters.date_from }}" />
+        </div>
+        <div class="field">
+          <label>Έως (ημ/νία)</label>
+          <input type="date" name="date_to" value="{{ filters.date_to }}" />
+        </div>
+      </div>
+
+      <div class="actions" style="align-items:center;">
+        <div style="min-width:170px;">
+          <label style="margin:0 0 6px 2px;">Ανά σελίδα</label>
+          <select name="per_page">
+            {% for n in [25,50,100,200] %}
+              <option value="{{n}}" {% if per_page==n %}selected{% endif %}>{{n}}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button class="btn" type="submit">Εφαρμογή</button>
+        <a class="btn secondary" href="/security/audit">Καθαρισμός</a>
+        <a class="btn secondary" href="{{ export_url }}">Export CSV</a>
+        <span class="help" style="margin-left:auto;">Σύνολο: <b>{{ total }}</b> | Σελίδα <b>{{ page }}</b> / <b>{{ pages }}</b></span>
+      </div>
+    </form>
+  </div>
+
+  <div style="margin-top:14px; overflow:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>ID</th>
+          <th>Χρόνος</th>
+          <th>Χρήστης</th>
+          <th>Ρόλος</th>
+          <th>Ενέργεια</th>
+          <th>Στόχος</th>
+          <th>OK</th>
+          <th>IP</th>
+          <th>Λεπτομέρειες</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td style="white-space:nowrap;">{{ start_index + loop.index }}</td>
+            <td style="white-space:nowrap;">{{ r['id'] }}</td>
+            <td style="white-space:nowrap;">{{ r['ts'] }}</td>
+            <td>{{ r['actor_username'] or '-' }}</td>
+            <td>{{ r['actor_user_type'] or '-' }}</td>
+            <td><span class="tag">{{ r['action'] }}</span></td>
+            <td>{{ r['target'] or '-' }}</td>
+            <td>{% if r['success'] %}<span class="tag">YES</span>{% else %}<span class="tag" style="background:#fef2f2; border-color:#fecaca; color:#991b1b;">NO</span>{% endif %}</td>
+            <td style="white-space:nowrap;">{{ r['ip'] or '-' }}</td>
+            <td style="max-width:420px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="{{ r['details'] or '' }}">{{ r['details'] or '-' }}</td>
+          </tr>
+        {% endfor %}
+        {% if rows|length == 0 %}
+          <tr><td colspan="10" style="color:var(--muted);">Δεν υπάρχουν καταγραφές ακόμα.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions" style="margin-top:12px;">
+    {% if prev_url %}
+      <a class="btn secondary" href="{{ prev_url }}">◀ Προηγούμενη</a>
+    {% else %}
+      <span class="tag">◀ Προηγούμενη</span>
+    {% endif %}
+
+    {% if next_url %}
+      <a class="btn secondary" href="{{ next_url }}">Επόμενη ▶</a>
+    {% else %}
+      <span class="tag">Επόμενη ▶</span>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% set title = "Προσθήκη User - BIROS ERP" %}
+{% set page_title = "Users / Προσθήκη" %}
+{% set breadcrumb = "Μενού / Security / Users / Προσθήκη" %}
+
+{% block content %}
+  <div class="card form">
+    <h3>Προσθήκη νέου χρήστη</h3>
+    <p class="help">Ο super user επιλέγει τον ρόλο του νέου χρήστη (προς το παρόν χωρίς login).</p>
+
+    <form method="post" action="/security/users/add">
+      <div class="row">
+        <div class="field">
+          <label for="user_type">User type</label>
+          <select id="user_type" name="user_type" required>
+            {% for t in user_types %}
+              <option value="{{ t }}">{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="username">User name (username)</label>
+          <input id="username" name="username" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="password1">Password</label>
+          <input id="password1" name="password1" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label for="password2">Password (ξανά)</label>
+          <input id="password2" name="password2" type="password" autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" autocomplete="name" required>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Αποθήκευση</button>
+        <a class="btn secondary" href="/security/users">Επιστροφή</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

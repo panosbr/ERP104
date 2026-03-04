@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>Ρυθμίσεις / Προτιμήσεις</h1>
+  <div class="breadcrumb">Ρυθμίσεις / Προτιμήσεις</div>
+</div>
+
+<div class="card">
+  <h2>Προσωπικές προτιμήσεις</h2>
+
+  <form method="post">
+    <label>Rows ανά σελίδα</label>
+    <select name="page_size">
+      {% for n in [10,20,50,100] %}
+        <option value="{{ n }}" {% if page_size == n %}selected{% endif %}>{{ n }}</option>
+      {% endfor %}
+    </select>
+
+    <label style="display:flex;align-items:center;gap:10px;margin-top:12px">
+      <input type="checkbox" name="remember_default" {% if remember_default %}checked{% endif %} />
+      <span>Remember me (default)</span>
+    </label>
+
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn primary" type="submit">Αποθήκευση</button>
+      <a class="btn" href="/settings">Επιστροφή</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

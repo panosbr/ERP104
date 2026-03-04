@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>Ρυθμίσεις / Ειδοποιήσεις</h1>
+  <div class="breadcrumb">Ρυθμίσεις / Ειδοποιήσεις</div>
+</div>
+
+<div class="card">
+  <h2>Email για κρίσιμες ενέργειες</h2>
+  <p class="muted">Θα στέλνει email σε κρίσιμες ενέργειες (Reset DB, αλλαγές χρηστών, αποτυχημένα logins, 2FA enable/disable).</p>
+
+  {% if not smtp_ready %}
+    <div class="alert bad">Δεν έχει ρυθμιστεί SMTP (SMTP_HOST). Δεν θα σταλούν emails ακόμα.</div>
+  {% endif %}
+
+  <form method="post">
+    <label style="display:flex;align-items:center;gap:10px">
+      <input type="checkbox" name="notify" {% if enabled %}checked{% endif %} />
+      <span>Ενεργοποίηση email ειδοποιήσεων</span>
+    </label>
+    <div class="muted" style="margin-top:10px">Email προφίλ: <b>{{ email or "-" }}</b></div>
+
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn primary" type="submit">Αποθήκευση</button>
+      <a class="btn" href="/settings">Επιστροφή</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

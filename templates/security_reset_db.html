@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>Security / Reset Database</h1>
+  <div class="breadcrumb">Μενού / Security / Reset Database</div>
+</div>
+
+<div class="card">
+  <h2 class="danger-title">Danger Zone</h2>
+  <p class="muted">Αυτό θα διαγράψει ΟΛΑ τα δεδομένα και θα ξαναφτιάξει τη βάση. Μόνο για δοκιμές.</p>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+  {% if message %}
+    <div class="alert alert-success">{{ message }}</div>
+  {% endif %}
+
+  <form method="post" class="form">
+    <label for="confirm">Πληκτρολόγησε <b>RESET</b> για επιβεβαίωση</label>
+    <input id="confirm" name="confirm" placeholder="RESET" autocomplete="off" required />
+    <div class="actions">
+      <button type="submit" class="btn danger">Reset Database</button>
+      <a class="btn" href="/security">Επιστροφή</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

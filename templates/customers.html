@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set title = "Πελάτες - BIROS ERP" %}
+{% set page_title = "Πελάτες" %}
+{% set breadcrumb = "Μενού / Πελάτες" %}
+
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3>1. Εισαγωγή πελάτη</h3>
+      <p>Δημιουργία νέου πελάτη (φόρμα σε επόμενο βήμα).</p>
+      <div class="actions">
+        <a class="btn" href="/customers/add">Άνοιγμα</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Εμφάνιση πελατών</h3>
+      <p>Αναζήτηση, εκτύπωση και προβολή πελατών.</p>
+      <div class="actions">
+        <a class="btn" href="/customers/show">Άνοιγμα</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:14px;">
+    <a class="btn secondary" href="/">3. Επιστροφή</a>
+  </div>
+{% endblock %}

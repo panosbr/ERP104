@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>About / Version</h1>
+  <div class="breadcrumb">About</div>
+</div>
+
+<div class="card">
+  <h2>{{ app_name }}</h2>
+  <p class="muted">Έκδοση εφαρμογής: <b>{{ app_version }}</b><br>Build: <b>{{ build_id }}</b></p>
+  <p class="muted">Server time (UTC): {{ server_time_utc }}</p>
+  <a class="btn" href="javascript:history.back()">Πίσω</a>
+</div>
+{% endblock %}

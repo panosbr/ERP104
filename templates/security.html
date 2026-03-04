@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set title = "Security - BIROS ERP" %}
+{% set page_title = "Security" %}
+{% set breadcrumb = "Μενού / Security" %}
+
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3>Users</h3>
+      <p>Προσθήκη, αφαίρεση και επεξεργασία χρηστών.</p>
+      <div class="actions">
+        <a class="btn" href="/security/users">Άνοιγμα</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Audit Log</h3>
+      <p>Ιστορικό ενεργειών (ποιος έκανε τι) για ασφάλεια & έλεγχο.</p>
+      <div class="actions">
+        <a class="btn" href="/security/audit">Άνοιγμα</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Σημείωση</h3>
+      <p>Το “Security” το βλέπουν και το χρησιμοποιούν μόνο οι <b>super users</b>.</p>
+    </div>
+  </div>
+{% endblock %}

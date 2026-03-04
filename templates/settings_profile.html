@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% set title = "Προφίλ - BIROS ERP" %}
+{% set page_title = "Προφίλ" %}
+{% set breadcrumb = "Ρυθμίσεις / Προφίλ" %}
+
+{% block content %}
+  <div class="card form">
+    <h3>Στοιχεία λογαριασμού</h3>
+    <p class="help">Για αλλαγή username ή κωδικού, χρειάζεται ο τωρινός κωδικός.</p>
+
+    <form method="post" action="/settings/profile">
+      <div class="row">
+        <div class="field">
+          <label>Username</label>
+          <input name="username" value="{{ user.username }}" required>
+        </div>
+        <div class="field">
+          <label>Ονοματεπώνυμο</label>
+          <input name="full_name" value="{{ user.full_name }}" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Email (προαιρετικό)</label>
+          <input name="email" value="{{ user.email or '' }}">
+        </div>
+        <div class="field">
+          <label>Τηλέφωνο (προαιρετικό)</label>
+          <input name="phone" value="{{ user.phone or '' }}">
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
+
+      <h3 style="margin-top:0;">Αλλαγή username / κωδικού</h3>
+      <div class="row">
+        <div class="field">
+          <label>Τωρινός κωδικός</label>
+          <input type="password" name="current_password" placeholder="Απαραίτητος για αλλαγές">
+        </div>
+        <div class="field"></div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Νέος κωδικός</label>
+          <input type="password" name="password1" placeholder="Άφησέ το κενό για να μην αλλάξει">
+          <p class="help">Min 10 χαρακτήρες, κεφαλαίο, μικρό, αριθμός, σύμβολο.</p>
+        </div>
+        <div class="field">
+          <label>Επανάληψη νέου κωδικού</label>
+          <input type="password" name="password2" placeholder="Επανάληψη">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Αποθήκευση</button>
+        <a class="btn secondary" href="/settings">Επιστροφή</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

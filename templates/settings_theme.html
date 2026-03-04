@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set title = "Θέμα - BIROS ERP" %}
+{% set page_title = "Θέμα" %}
+{% set breadcrumb = "Ρυθμίσεις / Θέμα" %}
+
+{% block content %}
+  <div class="card">
+    <h3>Επιλογή θέματος</h3>
+    <p style="color:var(--muted); margin-top:-6px;">Η επιλογή αποθηκεύεται ανά χρήστη.</p>
+
+    <form method="post" action="/settings/theme" style="margin-top:14px;">
+      <div class="radio-list">
+        <label>
+          <input type="radio" name="theme" value="light" {% if current_theme=='light' %}checked{% endif %}>
+          <span><b>Ανοιχτό</b> (light)</span>
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="dark" {% if current_theme=='dark' %}checked{% endif %}>
+          <span><b>Σκούρο</b> (dark)</span>
+        </label>
+
+        <label>
+          <input type="radio" name="theme" value="system" {% if current_theme=='system' %}checked{% endif %}>
+          <span><b>Συστήματος</b> (system)</span>
+        </label>
+      </div>
+
+      <div class="actions" style="margin-top:16px;">
+        <button class="btn" type="submit">Αποθήκευση</button>
+        <a class="btn secondary" href="/settings">Επιστροφή</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

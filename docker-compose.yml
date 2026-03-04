@@ -1,0 +1,21 @@
+services:
+  synology_customers_app:
+    build:
+      context: .
+    ports:
+      - "8501:5000"
+    environment:
+      - SMTP_HOST=
+      - SMTP_PORT=587
+      - SMTP_USER=
+      - SMTP_PASS=
+      - SMTP_TLS=1
+      - SMTP_FROM=
+      - REMEMBER_DAYS=30
+      - SUPER_SESSION_TIMEOUT_MINUTES=20
+      # Default credentials (initial DB only): super / Super@123456
+      - INITIAL_SUPER_PASSWORD=Super@123456
+    volumes:
+      - /volume1/docker/erp_data:/data
+    network_mode: "bridge"
+    restart: unless-stopped

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set title = "Εισαγωγή πελάτη - BIROS ERP" %}
+{% set page_title = "Εισαγωγή πελάτη" %}
+{% set breadcrumb = "Μενού / Πελάτες / Εισαγωγή" %}
+
+{% block content %}
+  <div class="card">
+    <h3>Φόρμα εισαγωγής</h3>
+    <p>Εδώ θα μπει η φόρμα εισαγωγής πελάτη (όνομα, τηλέφωνα, διεύθυνση κλπ).</p>
+    <div class="note">
+      Σε επόμενο βήμα: αποθήκευση σε SQLite + validations.
+    </div>
+  </div>
+
+  <div style="margin-top:14px;">
+    <a class="btn secondary" href="/customers">1. ΕΠΙΣΤΡΟΦΗ</a>
+  </div>
+{% endblock %}

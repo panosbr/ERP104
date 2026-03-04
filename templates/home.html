@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set title = "Αρχική - BIROS ERP" %}
+{% set page_title = "Αρχική" %}
+{% set breadcrumb = "Μενού / Αρχική" %}
+
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3>Πελάτες</h3>
+      <p>Διαχείριση πελατών: εισαγωγή, προβολή, αναζήτηση, εκτύπωση.</p>
+      <div class="actions">
+        <a class="btn" href="/customers">Άνοιγμα</a>
+        <a class="btn secondary" href="/customers/add">Νέος πελάτης</a>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <h3>Ρυθμίσεις</h3>
+      <p>Προσωπικές ρυθμίσεις (θέμα) και προφίλ.</p>
+      <div class="actions">
+        <a class="btn" href="/settings">Άνοιγμα</a>
+        <a class="btn secondary" href="/settings/profile">Προφίλ</a>
+      </div>
+    </div>
+
+    {% if is_super %}
+    <div class="card">
+      <h3>Security</h3>
+      <p>Χρήστες και Audit Log (μόνο super users).</p>
+      <div class="actions">
+        <a class="btn" href="/security">Άνοιγμα</a>
+        <a class="btn secondary" href="/security/users">Users</a>
+      </div>
+    </div>
+    {% endif %}
+    
+
+    <div class="card">
+      <h3>Συνδεδεμένος χρήστης</h3>
+      <p>
+        <b>{{ current_user.full_name }}</b><br>
+        <span class="tag">{{ current_user.user_type }}</span>
+        <span class="tag">{{ current_user.username }}</span>
+      </p>
+      <form action="/logout" method="post" style="margin-top:12px;">
+        <button class="btn secondary" type="submit">Αποσύνδεση</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

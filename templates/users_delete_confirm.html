@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set title = "Επιβεβαίωση Διαγραφής - BIROS ERP" %}
+{% set page_title = "Users / Επιβεβαίωση" %}
+{% set breadcrumb = "Μενού / Security / Users / Αφαίρεση / Επιβεβαίωση" %}
+
+{% block content %}
+  <div class="card" style="max-width:720px;">
+    <h3>Επιβεβαίωση διαγραφής</h3>
+    <p>Θες σίγουρα να διαγράψεις τον χρήστη:</p>
+    <div class="note" style="background:#fef2f2; border-color:#fecaca; color:#991b1b;">
+      <b>{{ user.full_name }}</b> ({{ user.username }}) — <span class="tag" style="background:#fff;">{{ user.user_type }}</span>
+    </div>
+
+    <form method="post" action="/security/users/delete/{{ user.id }}" style="margin-top:14px;">
+      <div class="actions">
+        <button class="btn" type="submit">Ναι, Διαγραφή</button>
+        <a class="btn secondary" href="/security/users/delete">Άκυρο</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

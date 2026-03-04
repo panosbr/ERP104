@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>Ρυθμίσεις / 2FA</h1>
+  <div class="breadcrumb">Ρυθμίσεις / 2FA</div>
+</div>
+
+<div class="card">
+  <h2>2FA / OTP</h2>
+  <p class="muted">Συμβατό με Google/Microsoft Authenticator, Authy, 1Password, Bitwarden (TOTP).</p>
+
+  {% if enabled %}
+    <div class="alert ok">Το 2FA είναι <b>ενεργό</b>.</div>
+    <a class="btn" href="{{ next or '/' }}">Συνέχεια</a>
+  {% else %}
+    <div class="alert">Το 2FA είναι ανενεργό.</div>
+
+    <form method="post" action="{{ url_for('settings_2fa', next=next) }}" style="margin:12px 0">
+      <input type="hidden" name="action" value="start"/>
+      <button class="btn" type="submit">Δημιουργία QR / Secret</button>
+      <a class="btn" href="{{ next or '/settings' }}">Επιστροφή</a>
+    </form>
+
+    {% if secret %}
+      <div style="display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start">
+        <div>
+          {% if qr_b64 %}
+            <img src="data:image/png;base64,{{ qr_b64 }}" alt="QR" style="width:220px;height:220px;border-radius:14px;border:1px solid rgba(148,163,184,.25)" />
+          {% else %}
+            <div class="muted">QR δεν διαθέσιμο.</div>
+          {% endif %}
+        </div>
+        <div>
+          <div class="muted">Secret (manual):</div>
+          <div class="mono">{{ secret }}</div>
+
+          <form method="post" action="{{ url_for('settings_2fa', next=next) }}" style="margin-top:12px">
+            <input type="hidden" name="action" value="enable"/>
+            <label>Κωδικός OTP</label>
+            <input name="otp" placeholder="123456" autocomplete="one-time-code" required />
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button class="btn primary" type="submit">Ενεργοποίηση</button>
+            </div>
+          </form>
+
+          <details style="margin-top:12px">
+            <summary class="muted">Προχωρημένα (OTP URL)</summary>
+            <div class="mono" style="margin-top:8px; font-size:12px; overflow:auto">{{ provisioning_uri }}</div>
+          </details>
+        </div>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

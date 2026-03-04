@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% set title = "Ρυθμίσεις - BIROS ERP" %}
+{% set page_title = "Ρυθμίσεις" %}
+{% set breadcrumb = "Μενού / Ρυθμίσεις" %}
+
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3>Θέμα</h3>
+      <p>Διάλεξε εμφάνιση: ανοιχτό, σκούρο ή να ακολουθεί το σύστημα.</p>
+      <div class="actions">
+        <a class="btn" href="/settings/theme">Άνοιγμα</a>
+        <span class="tag">Τρέχον: {{ user_theme }}</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Προφίλ</h3>
+      <p>Αλλαγή στοιχείων λογαριασμού (username / password / ονοματεπώνυμο).</p>
+      <div class="actions">
+        <a class="btn" href="/settings/profile">Άνοιγμα</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ιδέες για επόμενο βήμα</h3>
+      <p>Μερικές προτάσεις (δεν τις βάζω χωρίς να μου πεις):</p>
+      <ul style="margin:8px 0 0 18px; color:var(--muted); font-size:13px; line-height:1.5;">
+        <li>2FA / OTP (π.χ. Google Authenticator) για super users</li>
+        <li>Ειδοποιήσεις (π.χ. email) για κρίσιμες ενέργειες</li>
+        <li>Sessions: “Remember me” ανά χρήστη + πιο αυστηρό timeout</li>
+        <li>Προσωπικές προτιμήσεις (π.χ. πόσα rows ανά σελίδα)</li>
+      </ul>
+    </div>
+  </div>
+{% endblock %}

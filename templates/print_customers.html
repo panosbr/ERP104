@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set title = "Εκτύπωση πελατών - BIROS ERP" %}
+{% set page_title = "Εκτύπωση πελατών" %}
+{% set breadcrumb = "Μενού / Πελάτες / Εμφάνιση / Εκτύπωση" %}
+
+{% block content %}
+  <div class="card">
+    <h3>Εκτύπωση / Εξαγωγή</h3>
+    <p>Σε επόμενο βήμα θα φτιάξουμε εκτύπωση/εξαγωγή λίστας πελατών (PDF/CSV).</p>
+    <div class="note">
+      Θα προσθέσουμε και φίλτρα (π.χ. “όλοι”, “με ΑΦΜ”, “με πόλη”).
+    </div>
+  </div>
+
+  <div style="margin-top:14px;">
+    <a class="btn secondary" href="/customers/show">Επιστροφή</a>
+  </div>
+{% endblock %}

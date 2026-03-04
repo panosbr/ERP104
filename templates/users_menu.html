@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set title = "Users - BIROS ERP" %}
+{% set page_title = "Users" %}
+{% set breadcrumb = "Μενού / Security / Users" %}
+
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3>Προσθήκη χρήστη</h3>
+      <p>Δημιούργησε νέο χρήστη και όρισε ρόλο (admin / sales / delivery / super).</p>
+      <div class="actions">
+        <a class="btn" href="/security/users/add">Νέος χρήστης</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Επεξεργασία χρήστη</h3>
+      <p>Αλλαγή στοιχείων χρήστη, ρόλου, προτιμήσεων και reset κωδικού.</p>
+      <div class="actions">
+        <a class="btn secondary" href="/security/users/edit">Λίστα / Επεξεργασία</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Διαγραφή χρήστη</h3>
+      <p>Αφαίρεση χρήστη από το σύστημα (με επιβεβαίωση).</p>
+      <div class="actions">
+        <a class="btn danger" href="/security/users/delete">Λίστα / Διαγραφή</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Σημείωση</h3>
+      <p>Η διαχείριση χρηστών είναι διαθέσιμη μόνο για <b>super users</b>.</p>
+    </div>
+  </div>
+{% endblock %}

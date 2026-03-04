@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set title = "Αφαίρεση User - BIROS ERP" %}
+{% set page_title = "Users / Αφαίρεση" %}
+{% set breadcrumb = "Μενού / Security / Users / Αφαίρεση" %}
+
+{% block content %}
+  <div class="card">
+    <h3>Αφαίρεση χρήστη</h3>
+    <p>Διάλεξε χρήστη και πάτα <b>Διαγραφή</b>. Θα σου ζητήσει επιβεβαίωση.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Ρόλος</th>
+          <th>Username</th>
+          <th>Ονοματεπώνυμο</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td><span class="tag">{{ u.user_type }}</span></td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.full_name }}</td>
+            <td style="text-align:right;">
+              <a class="btn secondary" href="/security/users/delete/{{ u.id }}">Διαγραφή</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="actions" style="margin-top:14px;">
+      <a class="btn secondary" href="/security/users">Επιστροφή</a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>Ρυθμίσεις / Sessions</h1>
+  <div class="breadcrumb">Ρυθμίσεις / Sessions</div>
+</div>
+
+<div class="card">
+  <h2>Sessions</h2>
+  <ul class="muted">
+    <li>Timeout (normal): <b>{{ normal }}</b> λεπτά</li>
+    <li>Timeout (super): <b>{{ super_t }}</b> λεπτά</li>
+    <li>Remember me: <b>{{ remember_days }}</b> ημέρες</li>
+  </ul>
+  <a class="btn" href="/settings">Επιστροφή</a>
+</div>
+{% endblock %}

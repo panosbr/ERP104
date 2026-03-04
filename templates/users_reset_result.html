@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set title = "Reset Ολοκληρώθηκε - BIROS ERP" %}
+{% set page_title = "Users / Reset κωδικού" %}
+{% set breadcrumb = "Μενού / Security / Users / Reset κωδικού" %}
+
+{% block content %}
+  <div class="card">
+    <h3>Reset ολοκληρώθηκε</h3>
+    <p>Δώσε στον χρήστη τον παρακάτω <b>προσωρινό κωδικό</b>.</p>
+
+    <div class="notice danger" style="margin-top:12px;">
+      <b>Προσωρινός κωδικός:</b>
+      <div style="font-size:20px; margin-top:8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+        {{ temp_password }}
+      </div>
+    </div>
+
+    <p style="margin-top:12px;">
+      Στην επόμενη είσοδο, ο χρήστης θα αναγκαστεί να φτιάξει <b>νέο password</b> και μετά να ενεργοποιήσει <b>2FA</b>.
+    </p>
+
+    <div class="actions" style="margin-top:14px;">
+      <a class="btn secondary" href="/security/users/edit">Επιστροφή</a>
+    </div>
+  </div>
+{% endblock %}

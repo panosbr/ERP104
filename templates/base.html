@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="el" data-theme="{{ user_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16.png">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <title>{{ title or app_name }}</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --primary:#2563eb;
+      --primary-weak:#eff6ff;
+      --hover:#f3f4f6;
+      --shadow: 0 8px 24px rgba(17,24,39,.08);
+      --radius: 14px;
+    }
+
+    /* Theme overrides */
+    html[data-theme="dark"]{
+      --bg:#0b1220;
+      --panel:#0f172a;
+      --text:#f1f5f9;
+      --muted:#cbd5e1;
+      --border:#243041;
+      --primary:#60a5fa;
+      --primary-weak:#0b1b33;
+      --hover:#111c2e;
+      --shadow: 0 10px 26px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: dark){
+      html[data-theme="system"]{
+        --bg:#0b1220;
+        --panel:#0f172a;
+        --text:#e5e7eb;
+        --muted:#9ca3af;
+        --border:#243041;
+        --primary:#60a5fa;
+        --primary-weak:#0b1b33;
+        --hover:#111c2e;
+        --shadow: 0 10px 26px rgba(0,0,0,.35);
+      }
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .layout{display:flex; min-height:100vh;}
+    .sidebar{
+      width: 280px;
+      background: var(--panel);
+      border-right:1px solid var(--border);
+      padding:18px 14px;
+      position:sticky; top:0; height:100vh;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 10px 16px 10px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:14px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:grid; place-items:center;
+      background:transparent;
+      padding:4px;
+      box-sizing:border-box;
+    }
+    .logo img{width:100%; height:100%; display:block; margin:0; object-fit:contain;}
+    .logo-link{display:inline-flex; text-decoration:none; border-radius:12px;}
+    .logo-link:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+    .brand h1{font-size:16px; margin:0; letter-spacing:.2px}
+    .brand p{font-size:12px; margin:2px 0 0 0; color:var(--muted)}
+    .app-version{
+      font-size:12px;
+      color:var(--muted);
+      margin-left:6px;
+      padding:2px 8px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:transparent;
+    }
+    .app-version:hover{background:var(--hover);}
+    .nav-section{margin-top:14px;}
+    .nav-title{
+      font-size:11px;
+      letter-spacing:.12em;
+      color:var(--muted);
+      text-transform:uppercase;
+      margin:12px 10px 8px;
+    }
+    .nav-item{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 10px;
+      border-radius:12px;
+      margin:4px 6px;
+      color:var(--text);
+    }
+    .nav-item:hover{background:var(--hover);}
+    .nav-item.active{
+      background: var(--primary-weak);
+      color: var(--primary);
+      border:1px solid #dbeafe;
+    }
+    .nav-sub{
+      margin:2px 0 8px 0;
+      padding-left:8px;
+    }
+    .nav-sub a{
+      display:block;
+      padding:8px 10px;
+      margin:3px 10px 3px 26px;
+      border-radius:10px;
+      color:var(--muted);
+    }
+    .nav-sub a:hover{background:var(--hover); color:var(--text);}
+
+    /* Sidebar menu frame + accordion */
+    .menu-frame{
+      margin-top: 10px;
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 6px;
+      background: var(--panel);
+      height: auto; /* important: grows/shrinks with menu */
+    }
+    .nav-section{margin-top: 6px;}
+    .nav-title-btn{
+      width: 100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 10px;
+      margin: 4px 6px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .nav-title-btn:hover{background: var(--hover); color: var(--text);}
+    .nav-section.open .nav-title-btn{
+      background: var(--primary-weak);
+      color: var(--primary);
+      border-color: #dbeafe;
+    }
+    .chev{transition: transform .15s ease;}
+    .nav-section.open .chev{transform: rotate(180deg);}
+    .nav-content{display:none; padding-bottom: 6px;}
+    .nav-section.open .nav-content{display:block;}
+
+    /* System buttons */
+    .sys-btn{
+      display:block;
+      width: calc(100% - 12px);
+      margin: 6px 6px 8px;
+      padding:10px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      text-align: center;
+    }
+    .home-btn{
+      background: var(--primary) !important;
+      color: #ffffff !important;
+      border-color: rgba(0,0,0,.08) !important;
+    }
+    .home-btn:hover{filter: brightness(.95);}
+    .home-btn.active{
+      outline: 2px solid rgba(255,255,255,.35);
+    }
+
+    .nav-sub a.active{background:var(--primary-weak); color:var(--primary); border:1px solid #dbeafe;}
+    .exit-form{margin:8px 6px;}
+    .exit-btn{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      cursor:pointer;
+    }
+    .exit-btn:hover{background:var(--hover);}
+    .main{flex:1; padding:24px;}
+    .topbar{
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px 18px;
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .topbar h2{margin:0; font-size:18px;}
+    .topbar .crumb{font-size:12px; color:var(--muted); margin-top:2px;}
+    .content{
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:14px;
+    }
+    .card{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:14px;
+      background:var(--panel);
+    }
+    .card h3{margin:0 0 6px 0; font-size:14px;}
+    .card p{margin:0 0 10px 0; color:var(--muted); font-size:13px; line-height:1.4;}
+
+    table{width:100%; border-collapse:separate; border-spacing:0; font-size:13px;}
+    th, td{padding:10px 10px; border-bottom:1px solid var(--border); text-align:left;}
+    th{font-size:12px; color:var(--muted); font-weight:600;}
+    tr:last-child td{border-bottom:0;}
+    .tag{display:inline-block; padding:3px 8px; border-radius:999px; border:1px solid var(--border); background:#f9fafb; font-size:12px; color:var(--muted);}
+    .btn{
+      display:inline-block;
+      padding:10px 12px;
+      border-radius:12px;
+      background: var(--primary);
+      color:#fff;
+      border:0;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .btn.secondary{
+      background:var(--panel);
+      color:var(--text);
+      border:1px solid var(--border);
+    }
+    .btn.secondary:hover{background:var(--hover);}
+
+    /* Forms */
+    /* Radio groups (override generic <label> styles below) */
+    .radio-list{display:flex; flex-direction:column; gap:14px; max-width:720px;}
+    .radio-list label{display:flex !important; align-items:center; gap:12px; justify-content:flex-start; margin:0; font-size:14px; color:var(--text);}
+    .radio-list label span{display:block; line-height:1.25;}
+    .radio-list input[type="radio"]{margin:0; width:auto;}
+
+    .btn:hover{filter:brightness(.98);}
+    .actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+    .form{max-width:720px;}
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
+    .field{margin-bottom:12px;}
+    /* Field labels only (avoid breaking radio list labels) */
+    .field label{display:block; font-size:12px; color:var(--muted); margin:0 0 6px 2px;}
+    input, select{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      color:var(--text);
+      font-size:13px;
+      outline:none;
+    }
+    input:focus, select:focus{border-color:#bfdbfe; box-shadow:0 0 0 4px #eff6ff;}
+    .help{font-size:12px; color:var(--muted); margin-top:6px;}
+    @media (max-width: 920px){
+      .row{grid-template-columns:1fr;}
+    }
+    .note{
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px dashed #c7d2fe;
+      background:#eef2ff;
+      color:#3730a3;
+      margin-top:14px;
+      font-size:13px;
+    }
+
+    .flash{margin:0 0 14px 0;}
+    .flash-item{
+      border-radius:12px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      margin-bottom:10px;
+      font-size:13px;
+    }
+    .flash-item.success{background:#ecfdf5; border-color:#a7f3d0; color:#065f46;}
+    .flash-item.error{background:#fef2f2; border-color:#fecaca; color:#991b1b;}
+    @media (max-width: 920px){
+      .sidebar{width:240px}
+      .grid{grid-template-columns:1fr;}
+    }
+    @media (max-width: 720px){
+      .layout{flex-direction:column;}
+      .sidebar{width:auto; height:auto; position:relative;}
+      .main{padding:14px;}
+    }
+  
+/* App version badge */
+.app-ver{
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.25);
+  color: rgba(255,255,255,.9);
+  background: rgba(255,255,255,.06);
+  vertical-align: middle;
+}
+
+/* Sidebar logout button (exit-btn) - high contrast */
+.exit-form .exit-btn{
+  width: 100%;
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border: 1px solid #b91c1c !important;
+  font-weight: 700 !important;
+}
+.exit-form .exit-btn:hover{
+  background: #dc2626 !important;
+  border-color: #991b1b !important;
+}
+
+
+/* v19: Better contrast for pill/badge elements (white background needs dark text) */
+.pill, .badge, .chip, .tag {
+  color: #0f172a !important;
+}
+.pill, .badge, .chip, .tag {
+  background: rgba(255,255,255,0.92) !important;
+  border: 1px solid rgba(15,23,42,0.25) !important;
+}
+
+/* Ensure cards/panels always use theme variable and readable text */
+.card, .panel, .card-inner, .content-card {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+}
+
+
+/* v19: danger button styles */
+.btn.danger, button.danger {
+  background:#ef4444 !important;
+  color:#fff !important;
+  border:1px solid #dc2626 !important;
+}
+.btn.danger:hover, button.danger:hover {
+  background:#dc2626 !important;
+}
+.danger-title { color: #fecaca; }
+.alert { padding: 10px 12px; border-radius: 10px; margin: 10px 0; }
+.alert-error { background: rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); }
+.alert-success { background: rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.35); }
+
+
+    /* About modal */
+    .modal-backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:9999;
+    }
+    .modal{
+      width:min(680px, 100%);
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modal-header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px;
+      border-bottom:1px solid var(--border);
+    }
+    .modal-header h3{margin:0; font-size:16px;}
+    .modal-close{
+      border:1px solid var(--border);
+      background:transparent;
+      border-radius:12px;
+      padding:8px 10px;
+      cursor:pointer;
+    }
+    .modal-close:hover{background:var(--hover);}
+    .modal-body{padding:16px;}
+
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a class="logo-link" href="/" title="Αρχική" aria-label="Αρχική">
+          <div class="logo" aria-hidden="true"><img src="/static/logo.svg" alt="BIROS logo"></div>
+        </a>
+        <div>
+          <h1>{{ app_name }} <a class="app-version" href="#" data-open-about title="About / Version">v{{ app_version }}</a></h1>
+          <p>Συνδεδεμένος: {{ current_user.full_name if current_user else '-' }} ({{ current_user.user_type if current_user else '' }})</p>
+        </div>
+      </div>
+
+      <div class="menu-frame" aria-label="Κύριο μενού">
+        <div class="nav-section" data-section="customers">
+          <button class="nav-title-btn" type="button" aria-expanded="false">
+            ΠΕΛΑΤΕΣ <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-content">
+            <div class="nav-sub">
+              <a class="{% if active=='add_customer' %}active{% endif %}" href="/customers/add">Εισαγωγή</a>
+              <a class="{% if active in ['show_customer','search_customer','print_customers','customers'] %}active{% endif %}" href="/customers/show">Εμφάνιση</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-section" data-section="settings">
+          <button class="nav-title-btn" type="button" aria-expanded="false">
+            ΡΥΘΜΙΣΕΙΣ <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-content">
+            <div class="nav-sub">
+              <a class="{% if request.path.startswith('/settings/theme') %}active{% endif %}" href="/settings/theme">Θέμα</a>
+              <a class="{% if request.path.startswith('/settings/profile') %}active{% endif %}" href="/settings/profile">Προφίλ</a>
+              <a class="{% if request.path.startswith('/settings/2fa') %}active{% endif %}" href="/settings/2fa">2FA</a>
+              <a class="{% if request.path.startswith('/settings/notifications') %}active{% endif %}" href="/settings/notifications">Ειδοποιήσεις</a>
+              <a class="{% if request.path.startswith('/settings/sessions') %}active{% endif %}" href="/settings/sessions">Sessions</a>
+              <a class="{% if request.path.startswith('/settings/preferences') %}active{% endif %}" href="/settings/preferences">Προτιμήσεις</a>
+            </div>
+          </div>
+        </div>
+
+        {% if is_super %}
+        <div class="nav-section" data-section="security">
+          <button class="nav-title-btn" type="button" aria-expanded="false">
+            SECURITY <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-content">
+            <div class="nav-sub">
+              <a class="{% if active in ['users','users_add','users_delete','users_edit'] %}active{% endif %}" href="/security/users">Users</a>
+              <a class="{% if active=='audit' %}active{% endif %}" href="/security/audit">Audit Log</a>
+              <a class="{% if request.path.startswith('/security/reset') %}active{% endif %}" href="/security/reset">Reset DB</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="nav-section" data-section="system">
+          <button class="nav-title-btn" type="button" aria-expanded="false">
+            ΣΥΣΤΗΜΑ <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-content">
+            <a class="sys-btn home-btn {% if active=='home' %}active{% endif %}" href="/">Αρχική</a>
+
+            {% if is_super %}
+              <a class="sys-btn {% if active=='system' %}active{% endif %}" href="/system/backlog">Roadmap / Backlog</a>
+            {% endif %}
+
+            <form class="exit-form" action="/logout" method="post">
+              <button class="exit-btn" type="submit">Αποσύνδεση</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>{{ page_title or "Πίνακας Ελέγχου" }}</h2>
+          <div class="crumb">{{ breadcrumb or "" }}</div>
+        </div>
+      </div>
+
+      <div class="content">
+        {% if password_days_left is not none and password_days_left > 0 and password_days_left <= password_warn_days and not session.get("force_password_change") %}
+          <div class="notice warning" style="margin-bottom:12px;">
+            Ο κωδικός σου λήγει σε <b>{{ password_days_left }}</b> ημέρες. Πήγαινε <a href="/settings/profile">Ρυθμίσεις → Προφίλ</a> για αλλαγή.
+          </div>
+        {% endif %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash">
+              {% for category, message in messages %}
+                <div class="flash-item {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+
+  <!-- About / Version modal -->
+  <div class="modal-backdrop" id="aboutBackdrop" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="aboutTitle">About / Version</h3>
+        <button class="modal-close" type="button" id="aboutCloseBtn" aria-label="Κλείσιμο">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+          <div class="logo" aria-hidden="true"><img src="/static/logo.svg" alt="BIROS logo"></div>
+          <div>
+            <div style="font-weight:700;">BIROS ERP</div>
+            <div class="muted" style="font-size:12px; margin-top:2px;">Έκδοση: <b>{{ app_version }}</b> <span class="muted">(Build {{ build_id }})</span></div>
+          </div>
+        </div>
+        <div class="muted" style="font-size:12px;">Server time (UTC): {{ server_time_utc }}</div>
+        <div style="margin-top:14px; display:flex; gap:10px; justify-content:flex-end;">
+          <button class="btn" type="button" id="aboutOkBtn">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const openers = document.querySelectorAll('[data-open-about]');
+      const backdrop = document.getElementById('aboutBackdrop');
+      const closeBtn = document.getElementById('aboutCloseBtn');
+      const okBtn = document.getElementById('aboutOkBtn');
+
+      function openModal(){
+        if(!backdrop) return;
+        backdrop.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal(){
+        if(!backdrop) return;
+        backdrop.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      openers.forEach(el=>{
+        el.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); });
+      });
+      [closeBtn, okBtn].forEach(el=>{
+        if(el) el.addEventListener('click', closeModal);
+      });
+      if(backdrop){
+        backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModal(); });
+        document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+      }
+    })();
+  </script>
+
+
+  <script>
+    (function(){
+      const sections = document.querySelectorAll('.menu-frame .nav-section[data-section]');
+      if(!sections.length) return;
+      function setOpen(sec, open, persist=true){
+        sec.classList.toggle('open', open);
+        const btn = sec.querySelector('.nav-title-btn');
+        if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const key = 'sidebar_open_' + (sec.dataset.section || '');
+        if(persist) localStorage.setItem(key, open ? '1' : '0');
+      }
+
+      sections.forEach(sec=>{
+        const key = 'sidebar_open_' + (sec.dataset.section || '');
+        const saved = localStorage.getItem(key);
+
+        // default: closed (show only titles). Persist user's choice via localStorage.
+        const shouldOpen = (saved === '1');
+        setOpen(sec, shouldOpen, false);
+
+        const btn = sec.querySelector('.nav-title-btn');
+        if(btn){
+          btn.addEventListener('click', ()=>{
+            const isOpen = sec.classList.contains('open');
+            setOpen(sec, !isOpen, true);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

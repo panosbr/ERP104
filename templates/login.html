@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - BIROS ERP</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --primary:#2563eb;
+      --shadow: 0 8px 24px rgba(17,24,39,.08);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .card{
+      width: min(520px, 100%);
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, var(--primary), #60a5fa);
+      box-shadow: var(--shadow);
+    }
+    h1{margin:0; font-size:18px;}
+    p{margin:4px 0 0 0; color:var(--muted); font-size:13px;}
+    .flash{margin:12px 0 0 0;}
+    .flash-item{
+      border-radius:12px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      margin-bottom:10px;
+      font-size:13px;
+    }
+    .flash-item.success{background:#ecfdf5; border-color:#a7f3d0; color:#065f46;}
+    .flash-item.error{background:#fef2f2; border-color:#fecaca; color:#991b1b;}
+    label{display:block; font-size:12px; color:var(--muted); margin:12px 0 6px 2px;}
+    input{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:13px;
+      outline:none;
+    }
+    input:focus{border-color:#bfdbfe; box-shadow:0 0 0 4px #eff6ff;}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+    .btn{
+      display:inline-block;
+      padding:10px 12px;
+      border-radius:12px;
+      background: var(--primary);
+      color:#fff;
+      border:0;
+      cursor:pointer;
+      font-size:13px;
+      width:100%;
+    }
+    .help{margin-top:10px; color:var(--muted); font-size:12px;}
+    code{background:#f3f4f6; padding:2px 6px; border-radius:8px;}
+  
+    .input-wrap{ position:relative; }
+    .input-wrap input{ padding-right:54px; }
+    .toggle-pass{
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      width:36px;
+      height:36px;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:10px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      user-select:none;
+    }
+    .toggle-pass:hover{ filter:brightness(0.98); }
+    .toggle-pass:active{ transform:translateY(-50%) scale(0.98); }
+    .toggle-pass:focus{ outline:none; box-shadow:none; }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>BIROS ERP</h1>
+        <p>Σύνδεση χρήστη</p>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash">
+          {% for category, message in messages %}
+            <div class="flash-item {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="/login" method="post">
+      <input type="hidden" name="next" value="{{ next }}">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" value="{{ username|default('') }}" required>
+
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="toggle-pass" type="button" id="toggle-pass" aria-label="Εμφάνιση/Απόκρυψη κωδικού" tabindex="-1">👁</button>
+      </div>
+
+      <div id="otp-wrap" style="{% if require_otp %}display:block{% else %}display:none{% endif %}">
+        <label for="otp">Authenticator (OTP)</label>
+        <input id="otp" name="otp" inputmode="numeric" pattern="[0-9]*" placeholder="123456"
+               autocomplete="one-time-code" {% if require_otp %}required{% endif %}>
+        <div class="help" style="margin-top:-6px;margin-bottom:10px">
+          Αν έχεις ενεργοποιήσει 2FA, βάλε τον 6ψήφιο κωδικό από τον Authenticator.
+        </div>
+      </div>
+
+<div class="actions">
+        <div class="field" style="margin-top:8px"><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" name="remember" /><span>Remember me</span></label></div>
+<button class="btn" type="submit">Είσοδος</button>
+      </div>
+    </form>
+
+    <div class="help">Αν δεν έχεις στοιχεία σύνδεσης, μίλα με τον διαχειριστή.</div>
+  </div>
+  <script>
+    (function(){
+      const usernameEl = document.getElementById('username');
+      const otpWrap = document.getElementById('otp-wrap');
+      const passEl = document.getElementById('password');
+      const togglePassBtn = document.getElementById('toggle-pass');
+      if(togglePassBtn && passEl){
+        togglePassBtn.addEventListener('click', function(){
+          const isPass = passEl.getAttribute('type') === 'password';
+          passEl.setAttribute('type', isPass ? 'text' : 'password');
+          togglePassBtn.textContent = isPass ? '🙈' : '👁';
+        });
+      }
+
+      const otpEl = document.getElementById('otp');
+      const requireOtp = {% if require_otp %}true{% else %}false{% endif %};
+
+      if(!usernameEl || !otpWrap || !otpEl) return;
+
+      function sync(){
+        if(requireOtp){
+          otpWrap.style.display = 'block';
+          otpEl.setAttribute('required','required');
+          return;
+        }
+        const hasUsername = (usernameEl.value || '').trim().length > 0;
+        if(hasUsername){
+          otpWrap.style.display = 'block';
+          otpEl.removeAttribute('required');
+        }else{
+          otpWrap.style.display = 'none';
+          otpEl.value = '';
+          otpEl.removeAttribute('required');
+        }
+      }
+
+      usernameEl.addEventListener('input', sync);
+      window.addEventListener('load', function(){
+        sync();
+        if(requireOtp){ try{ otpEl.focus(); }catch(e){} }
+      });
+    })();
+  </script>
+</body>
+
+
+</html>
